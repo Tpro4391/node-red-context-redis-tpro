@@ -18,11 +18,18 @@ To run this you need a Redis server running. For details see <a href="http://red
 
 ```javascript
 contextStorage: {
-    redis: {
+    default: {
         module: require("node-red-context-redis-tpro"),
         config: {
-            // see below options
+            host: "127.0.0.1",
+            port: 6379,
+            // prefix: "my-nodered",
+            // db: 0,
+            // password: "your-redis-password"
         }
+    },
+    memory: {
+        module: "memory"
     }
 }
 ```
@@ -114,16 +121,8 @@ Other Redis client(e.g. redis-cli) can get the value stored by Node-RED like fol
 Node-RED
 
 ```javascript
-global.set("foo","bar","redis");
-global.set("obj",{key:"value"},"redis");
+await global.set("test_key", "bar");
+msg.payload = await global.get("test_key");
+return msg;
 ```
 
-redis-cli
-
-```console
-redis> GET global:foo
-"\"var\""
-redis> GET global:obj
-"{\"key\":\"value\"}"
-redis>
-```
